@@ -52,6 +52,7 @@ test("SQL changes", () => {
     "SELECT 1; DROP TABLE a.b.c",
     "SELECT 1; -- x\nINSERT INTO t VALUES (1)",
     "WITH x AS (SELECT 1) INSERT INTO t SELECT * FROM x",
+    "WITH x AS (DELETE FROM t RETURNING *) SELECT 1",
     "",
     "   ;  ",
     "EXECUTE IMMEDIATE 'DROP TABLE x'",

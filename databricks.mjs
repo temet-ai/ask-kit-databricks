@@ -113,6 +113,9 @@ export function isReadSql(sql) {
     const w = (t.match(/^[A-Za-z_]+/)?.[0] ?? "").toUpperCase();
     if (["SELECT", "SHOW", "DESCRIBE", "DESC", "EXPLAIN", "VALUES", "TABLE", "LIST"].includes(w)) return true;
     if (w !== "WITH") return false;
+    // A data-changing word anywhere in a WITH (a CTE body included) makes it a change; a false
+    // alarm only means the caller must ask for a change.
+    if (/\b(INSERT|UPDATE|DELETE|MERGE|CREATE|DROP|ALTER|TRUNCATE|GRANT|REVOKE)\b/i.test(x)) return false;
     // After the CTEs (parenthesised), the first top-level keyword decides.
     let depth = 0;
     const words = x.match(/[(),]|[A-Za-z_]+/g) ?? [];
