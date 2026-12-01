@@ -6,7 +6,7 @@ requires = ["databricks"]
 says = "a Databricks workspace or account, through the Databricks CLI: which workspaces and profiles are configured and who I am there, catalogs, schemas and tables in Unity Catalog (columns, owner, tags, last changed), who can read a table and what grants a group has, which jobs failed and why, pipelines, SQL warehouses and SQL statements, what a bundle (databricks.yml) deploys to a target and where, groups and their members, apps, files and permissions, what Databricks cost this month by product, SKU and workspace; and acting on them (run a job, start or stop a warehouse, deploy a bundle, grant, create or delete)"
 keywords = ["databricks", "unity catalog", "catalogs?", "schemas?", "delta tables?", "workspaces?", "warehouses?", "SQL warehouse", "jobs?", "job runs?", "pipelines?", "DLT", "lakeflow", "bundles?", "databricks\\.yml", "dbx", "system\\.billing", "DBUs?", "grants?", "SCIM", "profiles?", "clusters?", "notebooks?"]
 patterns = [
-  "^(?!.*\\b(terraform|tfstate|\\.tf|documentation|docs?|aws_[a-z_]+)\\b).*\\bdatabricks\\b",
+  "^(?!.*(?:\\bterraform\\b|\\btfstate\\b|\\.tf\\b|\\bprovider\\b|\\bdocumentation\\b|\\bdocs?\\b|\\baws_[a-z_]+)).*\\bdatabricks\\b",
   "\\bunity catalog\\b",
   "\\bdatabricks\\.ya?ml\\b",
   "\\bsystem\\.billing\\b",

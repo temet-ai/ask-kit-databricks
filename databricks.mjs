@@ -56,7 +56,7 @@ export const flagValue = (a, ...names) => {
 };
 
 // Verbs that only read. Anything not listed needs `act`.
-const READ_VERB = /^(list|get|describe|summary|exists|show|status|me|search|events|current|read|validate|plan|schema|version|spark-versions|node-types|ls|cat|stat|head|export|query-index|scan-index|query-next-page|(?:list|get|search|describe|read|check|find|export|query|download)-[a-z0-9-]+)$/;
+const READ_VERB = /^(list|get|describe|summary|exists|show|status|me|search|events|current|read|validate|plan|schema|version|spark-versions|node-types|logs|build-logs|cluster-status|all-cluster-statuses|ls|cat|stat|head|export|query-index|scan-index|query-next-page|(?:list|get|search|describe|read|check|find|export|query|download)-[a-z0-9-]+)$/;
 // Verbs that return a credential. Reading them is refused, whatever the group.
 const CREDENTIAL_VERB = /^(?:get|retrieve|generate|fetch|read|export)-.*(?:token|credential|secret)/;
 // Groups whose commands sit one level deeper: `settings <name> <verb>`.
@@ -472,7 +472,12 @@ export function makeDatabricks({ profile = null, warehouseId = null, workdir = n
         next = c.next_chunk_internal_link;
       }
       const secretCol = cols.map((c) => SECRET_KEY.test(c.name) && !NOT_SECRET_KEY.test(c.name));
-      const rows = data.map((row) => Object.fromEntries(cols.map((c, k) => [c.name, secretCol[k] && row[k] != null ? "***" : typeof row[k] === "string" ? mask(typed(row[k], c.type)) : typed(row[k], c.type)])));
+      const cell = (v, k) => {
+        if (secretCol[k] && v != null) return "***";
+        const t = typed(v, cols[k].type);
+        return typeof t === "string" ? mask(t) : t;
+      };
+      const rows = data.map((row) => Object.fromEntries(cols.map((c, k) => [c.name, cell(row[k], k)])));
       return { warehouse: wh, statementId: id, state, columns: cols, rows, rowCount: r.manifest?.total_row_count ?? rows.length, truncated: !!r.manifest?.truncated || !!next, ms: Date.now() - started };
     };
 

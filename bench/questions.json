@@ -48,7 +48,7 @@
   },
   {
    "id": "bundle-target",
-   "q": "What does the bundle in this folder deploy to target dev, and where: the workspace host, root path, resources and variables? Say whether the answer comes from the files or the workspace.",
+   "q": "What does the Databricks bundle in this folder deploy to target dev, and where: the workspace host, root path, resources and variables? Say whether the answer comes from the files or the workspace.",
    "expect": [
     "root_path|root path|no databricks\\.yml|no bundle",
     "files|workspace"
