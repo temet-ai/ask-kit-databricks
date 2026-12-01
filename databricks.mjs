@@ -363,7 +363,7 @@ export function makeDatabricks({ profile = null, warehouseId = null, workdir = n
     const run = async (...args) => {
       const { args: a, changing } = plan(args);
       const started = Date.now();
-      const r = await executor(a, { cwd: dir, timeoutMs: a[0] === "bundle" && a[1] === "validate" ? 40_000 : 120_000 });
+      const r = await executor(a, { cwd: dir, timeoutMs: a[0] === "bundle" && (a[1] === "validate" || a[1] === "summary") ? 25_000 : 120_000 });
       const hint = /^<claude-code-hint\b[^>]*\/>\s*$/gm; // a line the CLI prints for Claude Code's plugin hint
       const raw = r.out.replace(hint, "");
       r.err = r.err.replace(hint, "");

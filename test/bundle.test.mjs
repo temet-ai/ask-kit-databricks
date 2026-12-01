@@ -141,7 +141,7 @@ test("bundle: no databricks.yml is an error naming the folder", () => {
 
 test("bundle-info script: without a login it answers from the files and says so", async () => {
   const d = sample();
-  const databricks = fake([[/^bundle validate/, { code: 1, out: "", err: "Error: default auth: cannot configure default credentials, please check x" }]], { workdir: d });
+  const databricks = fake([[/^auth profiles/, { code: 1, out: "", err: "Error: cannot parse config file: no configuration file found at ~/.databrickscfg" }], [/^bundle validate/, { code: 1, out: "", err: "Error: default auth: cannot configure default credentials, please check x" }]], { workdir: d });
   const r = await runScript("bundle-info", databricks, { target: "test" });
   assert.equal(r.source, "files");
   assert.match(r.note, /not from a workspace/);

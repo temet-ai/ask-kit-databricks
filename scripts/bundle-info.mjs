@@ -18,6 +18,16 @@ export default async function ({ databricks }, { target, dir, live = true } = {}
   const files = databricks.localBundle(d, { target });
   if (!live) return files;
   const b = databricks.inDir(d);
+  // No profile file and no host in the environment: there is no login, and `bundle validate` would wait for the bundle's host to answer.
+  const env = globalThis.process?.env ?? {};
+  const anyEnv = env.DATABRICKS_HOST || env.DATABRICKS_TOKEN || env.DATABRICKS_CLIENT_ID || env.DATABRICKS_CONFIG_PROFILE;
+  if (!anyEnv) {
+    try {
+      await databricks.json("auth", "profiles");
+    } catch (e) {
+      if (/no login/.test(e.message)) return { ...files, validateError: e.message.slice(0, 300), note: `${files.note}; there is no login (no profile file, no DATABRICKS_HOST), so \`bundle validate\` was not tried` };
+    }
+  }
   const targetArgs = target ? ["-t", target] : [];
   let v;
   try {
