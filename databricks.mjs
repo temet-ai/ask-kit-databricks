@@ -364,7 +364,9 @@ export function makeDatabricks({ profile = null, warehouseId = null, workdir = n
       const { args: a, changing } = plan(args);
       const started = Date.now();
       const r = await executor(a, { cwd: dir, timeoutMs: a[0] === "bundle" && a[1] === "validate" ? 40_000 : 120_000 });
-      const raw = r.out;
+      const hint = /^<claude-code-hint\b[^>]*\/>\s*$/gm; // a line the CLI prints for Claude Code's plugin hint
+      const raw = r.out.replace(hint, "");
+      r.err = r.err.replace(hint, "");
       let out;
       try {
         out = JSON.stringify(redact(JSON.parse(raw)));
@@ -386,6 +388,7 @@ export function makeDatabricks({ profile = null, warehouseId = null, workdir = n
       const r = await run(...a, ...(wantsFlag ? ["-o", "json"] : []));
       if (r.code !== 0) {
         if (r.loginProblem) throw new Error(r.loginProblem);
+        if (r.timedOut) throw new Error(`databricks ${a.slice(0, 4).join(" ")}: no answer in time (the host may be unreachable or the login stalled)`);
         throw new Error(`databricks ${a.slice(0, 4).join(" ")}: ${(r.err || r.out).trim().slice(0, 500)}`);
       }
       if (!r.out.trim()) return null;
