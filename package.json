@@ -1,0 +1,7 @@
+{
+  "name": "ask-kit-databricks",
+  "private": true,
+  "type": "module",
+  "description": "The Databricks CLI as an ask-kit kit",
+  "scripts": { "test": "node --test test/" }
+}

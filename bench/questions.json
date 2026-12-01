@@ -1,0 +1,95 @@
+{
+ "about": "The kinds of question agents answer by hand with the Databricks CLI: which workspace and profile, which catalogs, schemas and tables, what a table holds, who can read it, which jobs failed and why, which warehouses run, what a bundle deploys where, groups and members, and what Databricks cost. They are put as 'in Databricks' or 'in this workspace'; the bench has no fixed expectations for model questions: the patterns only check the shape of an answer. Run it in a folder with a databricks.yml and with `databricks auth login` done; without a login the answers say so, and the patterns accept that. The two `do` entries run a script with no model.",
+ "questions": [
+  {
+   "id": "profiles-identity",
+   "q": "In Databricks, which workspaces and profiles are configured, which one is in use, and who am I there?",
+   "expect": [
+    "profile|workspace|host|login|auth",
+    "@|user|service principal|no login"
+   ]
+  },
+  {
+   "id": "catalogs",
+   "q": "In Databricks, which catalogs, schemas and tables are there? List the catalogs first.",
+   "expect": [
+    "catalog|no login|login"
+   ]
+  },
+  {
+   "id": "table-detail",
+   "q": "In Databricks, what is in the first table of the first schema of the first catalog: its columns with types, owner, comment, tags, when it was created and last changed?",
+   "expect": [
+    "column|no login|login",
+    "owner|no login|login"
+   ]
+  },
+  {
+   "id": "table-readers",
+   "q": "In Databricks Unity Catalog, who can read the first table you find, and what grants does the group named admins have?",
+   "expect": [
+    "SELECT|privilege|grant|no login|login"
+   ]
+  },
+  {
+   "id": "failed-jobs",
+   "q": "In Databricks, which jobs failed in the last 7 days, and why: the failing task and its error?",
+   "expect": [
+    "job|run|no failed|none|no login|login"
+   ]
+  },
+  {
+   "id": "warehouses",
+   "q": "Which SQL warehouses exist in this Databricks workspace, are they running, and what size?",
+   "expect": [
+    "warehouse|no login|login",
+    "RUNNING|STOPPED|size|no login|login|none|no SQL"
+   ]
+  },
+  {
+   "id": "bundle-target",
+   "q": "What does the bundle in this folder deploy to target dev, and where: the workspace host, root path, resources and variables? Say whether the answer comes from the files or the workspace.",
+   "expect": [
+    "root_path|root path|no databricks\\.yml|no bundle",
+    "files|workspace"
+   ]
+  },
+  {
+   "id": "groups",
+   "q": "Which groups exist in this Databricks workspace, and who is in the group named admins?",
+   "expect": [
+    "group|no login|login",
+    "admins|member|no login|login|no .*group"
+   ]
+  },
+  {
+   "id": "spend",
+   "q": "What did Databricks cost this month so far, by product, SKU and workspace?",
+   "expect": [
+    "cost|USD|DBU|spend|no login|login|permission|warehouse"
+   ]
+  },
+  {
+   "id": "workspace-shot",
+   "do": "workspace",
+   "params": {
+    "what": "profiles"
+   },
+   "expect": [
+    "\"profiles\"",
+    "\"errors\""
+   ]
+  },
+  {
+   "id": "bundle-shot",
+   "do": "bundle-info",
+   "params": {
+    "live": false
+   },
+   "expect": [
+    "\"source\":\\s*\"files\"|no databricks\\.yml|no bundle",
+    "\"targets\"|no databricks\\.yml|no bundle"
+   ]
+  }
+ ]
+}

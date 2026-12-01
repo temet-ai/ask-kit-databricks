@@ -1,0 +1,63 @@
+id = "temet.databricks"
+name = "databricks"
+version = "0.1.0"
+min_ask_kit = "0.2.0"
+requires = ["databricks"]
+says = "a Databricks workspace or account, through the Databricks CLI: which workspaces and profiles are configured and who I am there, catalogs, schemas and tables in Unity Catalog (columns, owner, tags, last changed), who can read a table and what grants a group has, which jobs failed and why, pipelines, SQL warehouses and SQL statements, what a bundle (databricks.yml) deploys to a target and where, groups and their members, apps, files and permissions, what Databricks cost this month by product, SKU and workspace; and acting on them (run a job, start or stop a warehouse, deploy a bundle, grant, create or delete)"
+keywords = ["databricks", "unity catalog", "catalogs?", "schemas?", "delta tables?", "workspaces?", "warehouses?", "SQL warehouse", "jobs?", "job runs?", "pipelines?", "DLT", "lakeflow", "bundles?", "databricks\\.yml", "dbx", "system\\.billing", "DBUs?", "grants?", "SCIM", "profiles?", "clusters?", "notebooks?"]
+patterns = [
+  "^(?!.*\\b(terraform|tfstate|\\.tf|documentation|docs?|aws_[a-z_]+)\\b).*\\bdatabricks\\b",
+  "\\bunity catalog\\b",
+  "\\bdatabricks\\.ya?ml\\b",
+  "\\bsystem\\.billing\\b",
+]
+route_hint = "A Databricks workspace or account (catalogs, tables, grants, jobs, pipelines, warehouses, groups, bundles, spend) is databricks; Terraform code and state, including the Databricks provider's, are terraform; the AWS account underneath is aws; Databricks documentation is web; what a past session did in Databricks is sessions or mike"
+cite = "the full table name catalog.schema.table, the job id and run id, the warehouse id, the bundle target and the file or workspace path, the group name, or the SQL statement id"
+instructions = "instructions.md"
+state_key = "${DATABRICKS_CONFIG_PROFILE}"
+acts = [
+  "databricks jobs: create, update, reset, delete, run-now, submit, cancel-run, repair-run, delete-run",
+  "databricks pipelines, clusters, warehouses, apps, serving-endpoints, vector-search, genie, lakeview, alerts, queries, dashboards: create, update, edit, delete, start, stop, restart, resize, deploy, run",
+  "databricks catalogs, schemas, tables, volumes, functions, external-locations, connections, shares, recipients: create, update, delete; grants update",
+  "databricks permissions and every `get-permissions` pair: set-permissions, update-permissions",
+  "databricks groups, users, service-principals (workspace and account): create, update, patch, delete",
+  "databricks workspace: import, import-dir, mkdirs, delete, export to a file; databricks repos, git-credentials, secrets: create, update, delete",
+  "databricks fs: cp, mv, rm, mkdir; databricks sync",
+  "databricks bundle: deploy, destroy, run, generate, init, sync, deployment bind and unbind",
+  "databricks tokens, token-management, service-principal-secrets: create and revoke (the value returned is masked)",
+  "databricks api post, put, patch and delete, except the statement API with a read-only statement",
+  "SQL that is not SELECT, SHOW, DESCRIBE, EXPLAIN or WITH ... SELECT: INSERT, UPDATE, DELETE, MERGE, CREATE, ALTER, DROP, GRANT, REVOKE, OPTIMIZE, VACUUM, COPY INTO",
+  "databricks auth logout and switch; labs and aitools installs",
+]
+reads = [
+  "databricks auth profiles", "databricks auth describe", "databricks current-user me",
+  "databricks catalogs list", "databricks catalogs get", "databricks schemas list", "databricks schemas get",
+  "databricks tables list", "databricks tables get", "databricks tables exists", "databricks volumes list", "databricks functions list",
+  "databricks grants get", "databricks grants get-effective", "databricks entity-tag-assignments list", "databricks external-locations list", "databricks storage-credentials list",
+  "databricks jobs list", "databricks jobs get", "databricks jobs list-runs", "databricks jobs get-run", "databricks jobs get-run-output",
+  "databricks pipelines list-pipelines", "databricks pipelines get", "databricks pipelines list-pipeline-events", "databricks pipelines list-updates",
+  "databricks warehouses list", "databricks warehouses get", "databricks clusters list", "databricks clusters get", "databricks query-history list",
+  "databricks bundle validate", "databricks bundle summary", "databricks bundle schema", "databricks bundle plan",
+  "databricks groups list", "databricks groups get", "databricks users list", "databricks service-principals list", "databricks account groups list", "databricks account groups get",
+  "databricks permissions get", "databricks apps list", "databricks apps get", "databricks fs ls", "databricks fs cat", "databricks workspace list", "databricks workspace get-status", "databricks workspace export",
+  "databricks repos list", "databricks secrets list-scopes", "databricks serving-endpoints list", "databricks api get",
+]
+
+[[settings]]
+key = "DATABRICKS_CONFIG_PROFILE"
+about = "the profile in ~/.databrickscfg to use; left empty, the CLI's own default (or the host and credentials in DATABRICKS_* variables) applies"
+
+[[settings]]
+key = "DATABRICKS_WAREHOUSE_ID"
+about = "the SQL warehouse for SQL questions (spend, grants by principal, DESCRIBE DETAIL); left empty, the first running warehouse is used and the answer says which"
+
+[[settings]]
+key = "WORKDIR"
+about = "the bundle folder (the one holding databricks.yml); found as the folder the agent works in"
+detect = ["pwd"]
+
+[[sources]]
+kind = "module"
+name = "databricks"
+module = "databricks.mjs"
+api = "api.d.ts"
