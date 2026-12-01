@@ -69,9 +69,10 @@ or cancel a job, start or stop a warehouse, deploy or destroy a bundle, create o
 grant and revoke, import to the workspace, copy files, run SQL that writes. A question never
 changes anything: `databricks.mjs` sorts every command, every `api` method and every SQL
 statement into reading or changing, and a changing call is refused unless the caller asked for a
-change (`act`). Commands that would wait for a run get `--no-wait`.
+change (`act`). Commands that would wait for a run get `--no-wait`. Two kinds of call are refused
+with or without `act`.
 
-What it refuses, with or without `act`:
+## What it refuses
 
 - output whose purpose is a credential: `auth token`, `auth env`, `secrets get-secret`,
   temporary credential generation, token and secret endpoints. Tokens created on request
@@ -90,7 +91,7 @@ against fixtures in the shapes the CLI and REST API return, with made-up values.
 and the refusal of every workspace call without a login. Expect shape differences against a real
 workspace (for example `auth profiles` and SCIM list output): the scripts accept both an array and
 the wrapped form, and report the CLI's error rather than guess. Run `ask-kit kit test databricks`
-in a folder with a bundle and a login to check the bench against the real thing.
+in a folder with a bundle and a login to check the bench against a real workspace.
 
 ```sh
 npm test    # offline: classifier, masking, SQL classification, bundle parsing, every script, routing
