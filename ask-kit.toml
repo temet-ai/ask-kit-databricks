@@ -42,6 +42,7 @@ reads = [
   "databricks permissions get", "databricks apps list", "databricks apps get", "databricks fs ls", "databricks fs cat", "databricks workspace list", "databricks workspace get-status", "databricks workspace export",
   "databricks repos list", "databricks secrets list-scopes", "databricks serving-endpoints list", "databricks api get",
 ]
+fits = ["databricks.yml", "databricks.yaml", ".databricks"]
 
 [[settings]]
 key = "DATABRICKS_CONFIG_PROFILE"
