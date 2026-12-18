@@ -1,6 +1,6 @@
 id = "temet.databricks"
 name = "databricks"
-version = "0.1.0"
+version = "0.1.1"
 min_ask_kit = "0.2.0"
 requires = ["databricks"]
 says = "a Databricks workspace or account, through the Databricks CLI: which workspaces and profiles are configured and who I am there, catalogs, schemas and tables in Unity Catalog (columns, owner, tags, last changed), who can read a table and what grants a group has, which jobs failed and why, pipelines, SQL warehouses and SQL statements, what a bundle (databricks.yml) deploys to a target and where, groups and their members, apps, files and permissions, what Databricks cost this month by product, SKU and workspace; and acting on them (run a job, start or stop a warehouse, deploy a bundle, grant, create or delete)"
@@ -42,7 +42,7 @@ reads = [
   "databricks permissions get", "databricks apps list", "databricks apps get", "databricks fs ls", "databricks fs cat", "databricks workspace list", "databricks workspace get-status", "databricks workspace export",
   "databricks repos list", "databricks secrets list-scopes", "databricks serving-endpoints list", "databricks api get",
 ]
-fits = ["databricks.yml", "databricks.yaml", ".databricks"]
+fits = ["*databricks*", { remote = "databricks" }]
 
 [[settings]]
 key = "DATABRICKS_CONFIG_PROFILE"
